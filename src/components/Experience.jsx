@@ -3,10 +3,10 @@ const Experience = () => {
   const experiences = [
     {
       year: "Jun 2026 — Now",
-      role: "Flutter Development Intern",
+      role: "Software Engineering Intern",
       company: "Posha",
       location: "Bengaluru, India",
-      description: <>Building the companion <strong>Flutter</strong> app for Posha's <strong>AI-powered kitchen robot</strong>. Developing features that let users browse <strong>recipes</strong>, control <strong>cooking sessions</strong>, and monitor the robot in <strong>real time</strong>, bridging a physical hardware product with a polished mobile experience.</>,
+      description: <>Building the <strong>Flutter</strong> apps and <strong>TypeScript GraphQL</strong> backend for Posha's <strong>AI-powered cooking robot</strong>. Shrank the robot app by <strong>80 MB</strong>; measured from S3 access logs, each of ~750 robots now downloads <strong>29% less</strong> per over-the-air update. Fixed a production slowdown where uncancelled GraphQL calls saturated the connection pool, built an <strong>offline save queue</strong> with retries, and a <strong>streaming chat client</strong> for the AI cooking assistant.</>,
       type: "wide"
     },
     {

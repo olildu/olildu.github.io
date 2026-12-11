@@ -12,7 +12,7 @@ const Hero = () => {
           <h1 id="hero-heading" className="hero__title">
             <span className="hero__title-wrapper">Ebin Santhosh<span className="hero__title-accent"></span></span>
           </h1>
-          <p className="hero__subtitle">Flutter Development Intern at <strong>Posha</strong>. IT Engineering student at <strong>Manipal University Jaipur</strong>. Crafting high-concurrency <strong>FastAPI</strong> backends and robust <strong>Flutter</strong> ecosystems. Focused on engineering scalable, mission-critical solutions for global impact.</p>
+          <p className="hero__subtitle">Software Engineering Intern at <strong>Posha</strong>, building the <strong>Flutter</strong> apps and <strong>GraphQL</strong> backend for an AI cooking robot. Final-year IT student at <strong>Manipal University Jaipur</strong>. I like making apps faster, smaller and harder to break.</p>
           
           <div className="hero__actions">
             <a href="mailto:ebinsanthosh06@gmail.com" className="hero__cta hero__cta--primary">Get in Touch</a>

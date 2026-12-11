@@ -1,5 +1,28 @@
 [
   {
+    "name": "nodeterm | Agent Tooling (fork contributions)",
+    "description": "Contributions to nodeterm, an open-source canvas for running many coding agents side by side. Added an iOS Simulator node (a native Objective-C helper that streams the screen and drives touch, keyboard and the accessibility tree), an Android emulator helper over gRPC and uiautomator, YAML record-and-replay UI tests that agents run with no model in the loop, and remote-desk for driving the agent host from another Mac or a phone over SSH. About 22k lines with 51 test files.",
+    "tech": "Electron, TypeScript, Objective-C, gRPC",
+    "language": "TypeScript / Objective-C",
+    "links": {
+      "github": "https://github.com/olildu/nodeterm"
+    },
+    "featured": true,
+    "order": 1
+  },
+  {
+    "name": "BMTC Live | Bengaluru Bus Tracker",
+    "description": "Pick where you're going in Bengaluru and see every BMTC bus that gets you there, moving live on a map, with an ETA to your boarding stop. Built on an undocumented realtime Socket.IO feed; self-hosted in Docker on an ARM server, with GitHub Actions publishing images and Watchtower deploying them.",
+    "tech": "Node.js, Socket.IO, Leaflet, Docker",
+    "language": "JavaScript",
+    "links": {
+      "github": "https://github.com/olildu/bmtc_live",
+      "live": "https://bmtc.olildu.dpdns.org"
+    },
+    "featured": true,
+    "order": 2
+  },
+  {
     "name": "LinkUp | Dating App",
     "description": "A full-stack dating ecosystem for college students. Featuring a high-performance FastAPI backend with real-time WebSockets and Redis caching for instant matching and messaging, paired with a cross-platform Flutter frontend utilizing BLoC for a seamless, responsive user experience.",
     "tech": "FastAPI, Flutter, Redis, WebSocket",
@@ -9,7 +32,7 @@
       "github_backend": "https://github.com/olildu/linkup-backend"
     },
     "featured": true,
-    "order": 1
+    "order": 3
   },
   {
     "name": "HotDrop | P2P File Sharing",
@@ -20,7 +43,7 @@
       "github": "https://github.com/olildu/HotDrop"
     },
     "featured": true,
-    "order": 2
+    "order": 4
   },
   {
     "name": "Cogni Anchor | Deloitte Capstone",
@@ -32,6 +55,6 @@
       "github_backend": "https://github.com/olildu/cogni_anchor_backend"
     },
     "featured": true,
-    "order": 3
+    "order": 5
   }
 ]
