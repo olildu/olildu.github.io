@@ -1,5 +1,17 @@
 [
   {
+    "name": "api_atlas | Static Analysis CLI",
+    "description": "An open-source CLI that lists every REST and GraphQL call a Flutter or Dart app makes by reading its source. Built on the Dart analyzer, a fixpoint solver follows URLs through wrappers, helper functions and dependency injection across 12 client libraries and backend SDKs. Diffs calls between git refs, checks them against an OpenAPI spec or GraphQL schema, lints risky calls, and ships a GitHub Action, a VS Code extension and an MCP server for coding agents. A content-keyed cache cut rescans from 18 s to 0.1 s on a 2,000-file app; about 98% precision on 7 hand-labelled open-source apps.",
+    "tech": "Dart analyzer, TypeScript, MCP, GitHub Actions",
+    "language": "Dart / TypeScript",
+    "links": {
+      "github": "https://github.com/olildu/api_atlas",
+      "package": "https://pub.dev/packages/api_atlas"
+    },
+    "featured": true,
+    "order": 1
+  },
+  {
     "name": "nodeterm | Agent Tooling (fork contributions)",
     "description": "Contributions to nodeterm, an open-source canvas for running many coding agents side by side. Added an iOS Simulator node (a native Objective-C helper that streams the screen and drives touch, keyboard and the accessibility tree), an Android emulator helper over gRPC and uiautomator, YAML record-and-replay UI tests that agents run with no model in the loop, and remote-desk for driving the agent host from another Mac or a phone over SSH. About 22k lines with 51 test files.",
     "tech": "Electron, TypeScript, Objective-C, gRPC",
@@ -8,7 +20,7 @@
       "github": "https://github.com/olildu/nodeterm"
     },
     "featured": true,
-    "order": 1
+    "order": 2
   },
   {
     "name": "BMTC Live | Bengaluru Bus Tracker",
@@ -20,7 +32,7 @@
       "live": "https://bmtc.olildu.dpdns.org"
     },
     "featured": true,
-    "order": 2
+    "order": 3
   },
   {
     "name": "LinkUp | Dating App",
@@ -32,7 +44,7 @@
       "github_backend": "https://github.com/olildu/linkup-backend"
     },
     "featured": true,
-    "order": 3
+    "order": 4
   },
   {
     "name": "HotDrop | P2P File Sharing",
@@ -43,7 +55,7 @@
       "github": "https://github.com/olildu/HotDrop"
     },
     "featured": true,
-    "order": 4
+    "order": 5
   },
   {
     "name": "Cogni Anchor | Deloitte Capstone",
@@ -55,6 +67,6 @@
       "github_backend": "https://github.com/olildu/cogni_anchor_backend"
     },
     "featured": true,
-    "order": 5
+    "order": 6
   }
 ]

@@ -83,6 +83,11 @@ const Projects = () => {
                     {githubIcon}
                   </a>
                 )}
+                {project.links.package && (
+                  <a href={project.links.package} target="_blank" rel="noopener noreferrer" aria-label="View package" className="project-link" data-tooltip="pub.dev">
+                    {externalIcon}
+                  </a>
+                )}
                 {project.links.live && (
                   <a href={project.links.live} target="_blank" rel="noopener noreferrer" aria-label="View live site" className="project-link" data-tooltip="Live Demo">
                     {externalIcon}

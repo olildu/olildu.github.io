@@ -6,7 +6,7 @@ const Experience = () => {
       role: "Software Engineering Intern",
       company: "Posha",
       location: "Bengaluru, India",
-      description: <>Building the <strong>Flutter</strong> apps and <strong>TypeScript GraphQL</strong> backend for Posha's <strong>AI-powered cooking robot</strong>. Shrank the robot app by <strong>80 MB</strong>; measured from S3 access logs, each of ~750 robots now downloads <strong>29% less</strong> per over-the-air update. Fixed a production slowdown where uncancelled GraphQL calls saturated the connection pool, built an <strong>offline save queue</strong> with retries, and a <strong>streaming chat client</strong> for the AI cooking assistant.</>,
+      description: <>Working across Posha's <strong>TypeScript GraphQL</strong> API, a <strong>Java</strong> service and the <strong>Flutter</strong> apps for an AI-powered cooking robot. Fixed a production slowdown where uncancelled GraphQL calls saturated the connection pool, replaced <strong>8 app-start calls with 2</strong>, and built an <strong>offline retry queue</strong> so saves survive flaky networks. Measured from S3 access logs that a shared asset package cuts each of ~750 robots' over-the-air updates by <strong>29%</strong>.</>,
       type: "wide"
     },
     {
