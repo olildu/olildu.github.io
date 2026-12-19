@@ -9,7 +9,7 @@ React 18 + Vite, no UI framework. Smooth scrolling with Lenis, every sound synth
 ```sh
 npm ci
 npm run dev        # http://localhost:5174
-npm run build      # dist/, plus 404.html so deep links work on GitHub Pages
+npm run build      # dist/, plus an index.html per route and a 404.html fallback
 ```
 
 ## Where things live
