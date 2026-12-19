@@ -5,6 +5,7 @@ import { AboutBook, Archive, CaseStudy, GamePanel, Letter } from './lib/features
 import Sky from './components/Sky.jsx';
 import Cursor from './components/Cursor.jsx';
 import Dock from './components/Dock.jsx';
+import GutterLife from './components/GutterLife.jsx';
 import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Safe from './components/Safe.jsx';
@@ -43,6 +44,7 @@ function Shell() {
           </Suspense>
         </div>
       </div>
+      <GutterLife />
       <Dock />
       <Cursor />
       <Safe><AboutBook /></Safe>

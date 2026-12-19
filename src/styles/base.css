@@ -86,3 +86,13 @@ html.hide-cursor [data-cursor-native], html.hide-cursor [data-cursor-native] * {
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .route-view { animation: none; }
 }
+
+/* Pixel critters in the side margins (desktop only). */
+.gutter-life {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+@media (max-width: 1099px) { .gutter-life { display: none; } }

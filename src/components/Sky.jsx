@@ -166,14 +166,15 @@ export function Meadow() {
         <path className="m-mid" d="M0 300 C 200 262 330 300 520 282 S 860 250 1040 286 S 1300 270 1440 292 V420 H0Z" />
         <g className="m-trees">
           {[90, 150, 230, 1180, 1250, 1330, 1395].map((x, i) => (
-            <g key={x} transform={`translate(${x} ${318 - (i % 3) * 6})`}>
+            <g key={x} transform={`translate(${x} ${274 - (i % 3) * 6})`}>
               <rect x="-2" y="0" width="4" height="26" />
               <ellipse cx="0" cy="-4" rx={26 + (i % 2) * 8} ry={16 + (i % 3) * 3} />
             </g>
           ))}
         </g>
-        <path className="m-near" d="M0 352 C 240 322 420 350 640 340 S 1020 318 1220 342 S 1380 336 1440 344 V420 H0Z" />
-        <path className="m-road" d="M0 392 C 360 380 700 396 1060 386 S 1360 384 1440 388" />
+        <path className="m-near" d="M0 326 C 240 312 420 330 640 322 S 1020 308 1220 324 S 1380 318 1440 322 V420 H0Z" />
+        <path className="m-road" d="M0 320 C 360 312 700 324 1060 316 S 1360 314 1440 318" />
+        <path className="m-verge" d="M0 352 C 300 344 640 358 980 350 S 1320 346 1440 352 V420 H0Z" />
       </svg>
     </div>
   );

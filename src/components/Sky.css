@@ -86,7 +86,8 @@
 .m-trees rect { fill: #8a9f78; }
 .m-trees ellipse { fill: #93bd86; }
 .m-near { fill: #a5ca98; }
-.m-road { fill: none; stroke: #e9e3d3; stroke-width: 7; stroke-linecap: round; opacity: 0.7; }
+.m-road { fill: none; stroke: #e9e3d3; stroke-width: 7; stroke-linecap: round; opacity: 0.85; }
+.m-verge { fill: #9cc48e; }
 
 :root[data-theme='dark'] .m-far { fill: #121a2e; }
 :root[data-theme='dark'] .m-city rect { fill: #182238; }
@@ -96,6 +97,7 @@
 :root[data-theme='dark'] .m-trees ellipse { fill: #12211f; }
 :root[data-theme='dark'] .m-near { fill: #0c1515; }
 :root[data-theme='dark'] .m-road { stroke: #1d2633; opacity: 1; }
+:root[data-theme='dark'] .m-verge { fill: #0a1212; }
 
 @keyframes window-flicker {
   0%, 100% { opacity: 0.85; }

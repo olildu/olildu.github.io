@@ -1,6 +1,6 @@
 .home {
   position: relative;
-  padding-bottom: 240px; /* footer text sits over the hills */
+  padding-bottom: 330px; /* footer text sits above the skyline, traffic drives below it */
 }
 
 /* ---------- Frame: 640px reading column, widening to 1080px on desktop ---------- */
@@ -34,6 +34,23 @@
   z-index: 0;
   image-rendering: pixelated;
   pointer-events: none;
+}
+
+/* Traffic on the road in the footer hills. The road sits ~100px up the scene
+   (clear of the dock), and the scene scales with the viewport past the 1440px artwork. */
+.pixel-road {
+  position: absolute;
+  left: 0;
+  bottom: calc(max(100px, 100vw * 100 / 1440) - 21px);
+  z-index: 1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .pixel-road { bottom: 86px; } /* scene at 1x, sprites at 2x */
+}
+@media (max-width: 560px) {
+  .pixel-road { bottom: 57px; } /* 300px-tall scene: road ~71px up */
 }
 
 /* ---------- Intro ---------- */
@@ -377,7 +394,7 @@ html.intro-playing .avatar-note { opacity: 0 !important; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 560px) {
-  .home { padding-bottom: 180px; }
+  .home { padding-bottom: 240px; }
   .home__frame { padding-top: 112px; }
   .home__frame::before, .home__frame::after { display: none; }
   .section { margin-top: 72px; }

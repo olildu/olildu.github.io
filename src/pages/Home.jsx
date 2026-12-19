@@ -177,6 +177,7 @@ export default function Home() {
         </Reveal>
       </main>
       <Meadow />
+      <PixelParade variant="road" />
     </div>
   );
 }
