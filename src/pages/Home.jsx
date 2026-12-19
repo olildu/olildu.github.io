@@ -5,7 +5,7 @@ import StatusCard from '../components/StatusCard.jsx';
 import Marquee from '../components/Marquee.jsx';
 import WorkCard from '../components/WorkCard.jsx';
 import CommitLog from '../components/CommitLog.jsx';
-import PixelBus from '../components/PixelBus.jsx';
+import PixelParade from '../components/PixelParade.jsx';
 import Blueprint from '../components/Blueprint.jsx';
 import { Meadow } from '../components/Sky.jsx';
 import { ICopy, IGrid, IUser, ICommit, IBranch } from '../components/Icons.jsx';
@@ -78,7 +78,7 @@ export default function Home() {
     <div className="home">
       <Blueprint />
       <Nav items={SECTIONS} />
-      <PixelBus />
+      <PixelParade />
       <SectionIndex />
 
       <main className="home__frame">
@@ -108,7 +108,7 @@ export default function Home() {
             <Reveal delay={240} data-bp>
               <p className="intro__bio">
                 I've shipped across <mark className="hl hl--green">backend, mobile and dev tooling</mark>, from FastAPI services for Google's
-                deployment teams to a static analyser for Flutter apps. I'm finishing a <mark className="hl hl--peach">B.Tech in IT</mark> at Manipal University Jaipur.
+                deployment teams to a static analyser for Flutter apps. I'm in the final year of my <mark className="hl hl--peach">B.Tech in IT</mark> at Manipal University Jaipur.
               </p>
             </Reveal>
             <Reveal delay={320} data-bp>

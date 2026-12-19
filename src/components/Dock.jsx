@@ -13,6 +13,7 @@ const LINES = [
   'Try the gamepad up top. My best is 41.',
   "Click Ebin's photo. There's a notebook in there.",
   'The bus tracker is live. Real buses, right now.',
+  'Things cross the top of the page. Click them.',
   'Night mode makes the city light up. Try the moon.',
   'Every sound here is made in code. No audio files.',
   'Want to say hi? The envelope opens a typewriter.',

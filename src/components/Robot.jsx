@@ -19,7 +19,7 @@ export default function Robot({ mood = 'idle', size = 40 }) {
     const onMove = (e) => aim(e.clientX, e.clientY, 300);
     const onBus = (e) => { if (matchMedia('(pointer: coarse)').matches) aim(e.detail.x, e.detail.y, 180); };
     addEventListener('pointermove', onMove, { passive: true });
-    addEventListener('eb:bus', onBus);
+    addEventListener('eb:actor', onBus);
 
     let t;
     const schedule = () => {
@@ -30,7 +30,7 @@ export default function Robot({ mood = 'idle', size = 40 }) {
       }, 2400 + Math.random() * 3000);
     };
     schedule();
-    return () => { removeEventListener('pointermove', onMove); removeEventListener('eb:bus', onBus); clearTimeout(t); };
+    return () => { removeEventListener('pointermove', onMove); removeEventListener('eb:actor', onBus); clearTimeout(t); };
   }, []);
 
   const ex = look.x * 4;
