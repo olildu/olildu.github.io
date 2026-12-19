@@ -1,0 +1,67 @@
+/* Packet Run: the dropdown panel that holds the mini-game canvas. */
+.game-panel {
+  width: max-content;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--rule), 0 18px 50px rgba(0, 0, 0, 0.14);
+  transform-origin: top right;
+  animation: game-pop 0.35s var(--ease) both;
+}
+
+:root[data-theme='dark'] .game-panel {
+  box-shadow: 0 0 0 1px var(--rule), 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+.game-panel__canvas {
+  display: block;
+  width: 320px;
+  height: 200px;
+  border-radius: 12px;
+  background: var(--game-sky);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.game-panel__canvas:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.game-panel__hint {
+  margin: 7px 4px 1px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes game-pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 559px) {
+  .game-panel {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    transform-origin: top center;
+  }
+  .game-panel__canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-panel { animation: none; }
+}

@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+html.theme-fade, html.theme-fade * {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
+}
+
+/* The theme wipe: the new theme grows as a circle from the toggle. */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+p { text-wrap: pretty; }
+
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Route enter */
+.route-view { animation: route-enter 0.36s var(--ease) 80ms both; }
+html[data-vt] .route-view { animation: none; }
+@keyframes route-enter { from { opacity: 0; } to { opacity: 1; } }
+
+/* Card -> case study page push (View Transitions) */
+html[data-vt]::view-transition-old(root) { animation: vt-old 0.5s var(--ease) both; }
+html[data-vt]::view-transition-new(root) { animation: vt-new 0.5s var(--ease) both; }
+@keyframes vt-old { to { transform: scale(0.98); opacity: 0; } }
+@keyframes vt-new { from { transform: translateY(24px); opacity: 0; } }
+@media (pointer: coarse) {
+  html[data-vt]::view-transition-old(root) { animation: vt-push-old 0.42s cubic-bezier(0.32, 0.72, 0, 1) both; }
+  html[data-vt]::view-transition-new(root) { animation: vt-push-new 0.42s cubic-bezier(0.32, 0.72, 0, 1) both; box-shadow: -12px 0 32px rgba(0, 0, 0, 0.12); }
+  @keyframes vt-push-old { to { transform: translateX(-28%); filter: brightness(0.86); } }
+  @keyframes vt-push-new { from { transform: translateX(100%); } }
+}
+
+/* Reveal: rise 14px, blur 6px, 0.9s */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s var(--ease) var(--d, 0ms),
+    transform 0.9s var(--ease) var(--d, 0ms),
+    filter 0.9s var(--ease) var(--d, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; filter: none; }
+
+/* Custom cursor hides the native one on fine pointers */
+html.hide-cursor, html.hide-cursor * { cursor: none !important; }
+html.hide-cursor [data-cursor-native], html.hide-cursor [data-cursor-native] * { cursor: auto !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .route-view { animation: none; }
+}

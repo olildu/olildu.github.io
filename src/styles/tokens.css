@@ -1,0 +1,71 @@
+/* Design tokens. Every component reads these; nothing hardcodes a theme colour. */
+:root {
+  --bg: #ffffff;
+  --ink: #151515;
+  --ink-soft: #474747;
+  --surface: #ffffff;
+  --tray: #f3f3f2;
+  --card: #f5f5f4;
+  --card-edge: rgba(0, 0, 0, 0.05);
+  --muted: #7a7a7a;
+  --faint: #b5b5b5;
+  --rule: #ececec;
+  --guide: #e6e6e6;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.2);
+  --tint: rgba(0, 0, 0, 0.035);
+  --nav-track: rgba(0, 0, 0, 0.05);
+  --nav-pill: #ffffff;
+  --nav-blur: rgba(255, 255, 255, 0.72);
+  --accent: #2f5bea;
+  --accent-soft: rgba(47, 91, 234, 0.12);
+  --inspect: #0ea5e9;
+  --hl-blue: #dcebff;
+  --hl-green: #ddf3e4;
+  --hl-peach: #ffe6cf;
+  --live: #16a34a;
+  --live-bg: rgba(22, 163, 74, 0.1);
+  --game-sky: #e8f0fb;
+  --game-fg: #9fb0c8;
+  --scene-opacity: 0.55;
+
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --col: 640px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e0e0e;
+  --ink: #ededed;
+  --ink-soft: #c4c4c4;
+  --surface: #181818;
+  --tray: #121212;
+  --card: #171717;
+  --card-edge: rgba(255, 255, 255, 0.06);
+  --muted: #8d8d8d;
+  --faint: #555555;
+  --rule: #222222;
+  --guide: #1c1c1c;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --tint: rgba(255, 255, 255, 0.05);
+  --nav-track: rgba(255, 255, 255, 0.07);
+  --nav-pill: #262626;
+  --nav-blur: rgba(14, 14, 14, 0.72);
+  --accent: #7c9bff;
+  --accent-soft: rgba(124, 155, 255, 0.16);
+  --inspect: #38bdf8;
+  --hl-blue: rgba(80, 140, 255, 0.24);
+  --hl-green: rgba(70, 190, 120, 0.22);
+  --hl-peach: rgba(255, 150, 70, 0.24);
+  --live: #4ade80;
+  --live-bg: rgba(74, 222, 128, 0.12);
+  --game-sky: #0d1426;
+  --game-fg: #5d6b8c;
+  --scene-opacity: 0.9;
+}

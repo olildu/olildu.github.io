@@ -1,0 +1,91 @@
+.log__label {
+  margin: 0 0 22px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.log__list {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 30px;
+  list-style: none;
+}
+
+.log__rail, .log__lit {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  width: 1.5px;
+}
+.log__rail {
+  bottom: 6px;
+  background: linear-gradient(to bottom, var(--faint) 50%, transparent 50%) 0 0 / 1.5px 6px;
+}
+.log__lit {
+  height: calc(var(--p) * (100% - 12px));
+  background: var(--accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.log__head {
+  position: absolute;
+  left: 4.75px;
+  top: calc(6px + var(--p) * (100% - 12px));
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.log__head::before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 3px var(--accent), 0 0 0 3px var(--bg);
+}
+.log__head b {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+:root[data-theme='dark'] .log__head b { color: #0e0e0e; }
+
+.commit { position: relative; }
+.commit + .commit { margin-top: 34px; }
+.commit__dot {
+  position: absolute;
+  left: -30px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--faint);
+  transition: background 0.4s, box-shadow 0.4s, transform 0.4s var(--spring);
+}
+.commit.is-reached .commit__dot { background: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); transform: scale(1.15); }
+
+.commit__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.commit h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.commit h3 a { text-decoration: none; transition: color 0.2s; }
+.commit h3 a:hover { color: var(--accent); }
+.commit time { flex-shrink: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.commit__role { margin: 0; font-size: 14px; color: var(--muted); }
+.commit__role span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+.commit__note { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+@media (max-width: 560px) {
+  .log__head b { display: none; }
+}

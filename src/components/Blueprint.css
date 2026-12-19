@@ -1,0 +1,59 @@
+html.bp-playing [data-bp],
+html.bp-playing .nav__inner > *,
+html.bp-playing .pixel-bus { opacity: 0 !important; }
+
+html.bp-reveal [data-bp],
+html.bp-reveal .nav__inner > * {
+  animation: bp-in 0.65s var(--ease) both;
+}
+html.bp-reveal [data-bp]:nth-of-type(2) { animation-delay: 55ms; }
+html.bp-reveal [data-bp]:nth-of-type(3) { animation-delay: 110ms; }
+html.bp-reveal [data-bp]:nth-of-type(4) { animation-delay: 165ms; }
+html.bp-reveal [data-bp]:nth-of-type(5) { animation-delay: 220ms; }
+@keyframes bp-in { from { opacity: 0; filter: blur(8px); transform: translateY(6px); } }
+
+.bp {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  --bp-ink: color-mix(in srgb, var(--ink) 26%, transparent);
+  transition: opacity 0.7s var(--ease);
+}
+.bp.is-out { opacity: 0; }
+
+.bp__v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--bp-ink) 50%, transparent 50%) 0 0 / 1px 6px;
+  transform-origin: top;
+  animation: bp-grow-y 0.7s var(--inout) both;
+}
+.bp__h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--bp-ink) 50%, transparent 50%) 0 0 / 6px 1px;
+  transform-origin: left;
+  animation: bp-grow-x 0.62s var(--inout) both;
+}
+.bp__h.from-right { transform-origin: right; }
+.bp__box {
+  position: absolute;
+  border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: bp-clip 0.56s var(--inout) both;
+}
+.bp__bar {
+  position: absolute;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  transform-origin: left;
+  animation: bp-grow-x 0.46s var(--ease) both;
+}
+
+@keyframes bp-grow-y { from { transform: scaleY(0); } }
+@keyframes bp-grow-x { from { transform: scaleX(0); } }
+@keyframes bp-clip { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }

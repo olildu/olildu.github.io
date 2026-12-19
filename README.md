@@ -1,47 +1,37 @@
-# Ebin Santhosh - Portfolio
+# olildu.github.io
 
-A clean, minimal personal portfolio built with React and Vite.
+Ebin Santhosh's portfolio: https://olildu.github.io
 
-## Preview
+React 18 + Vite, no UI framework. Smooth scrolling with Lenis, every sound synthesised with WebAudio, and the sky, skyline and pixel bus drawn in code.
 
-[GitHub Profile](https://github.com/olildu)
+## Run it
 
-## Features
-
-- Light / dark mode with system preference detection and localStorage persistence
-- Page loader animation with a red dot reveal
-- Hero section with name reveal animation and accent underline
-- Bento grid experience layout
-- Dynamic projects and writing sections loaded from JSON
-- Skeleton loading states
-- Active nav highlighting via IntersectionObserver
-- Mobile-responsive with slide-out nav
-- Chai4Me support button
-- SEO optimized with Open Graph, Twitter cards, and JSON-LD structured data
-- Accessible — skip link, ARIA labels, reduced motion support
-
-## Structure
-
-```
-├── index.html
-├── css/
-│   └── styles.css
-├── js/
-│   └── main.js
-├── data/
-│   ├── projects.json
-│   └── writings.json
-└── images/
+```sh
+npm ci
+npm run dev        # http://localhost:5174
+npm run build      # dist/, plus 404.html so deep links work on GitHub Pages
 ```
 
-## Customization
+## Where things live
 
-1. Update personal info in `index.html` (name, links, bio)
-2. Edit `data/projects.json` to add your projects
-3. Edit `data/writings.json` to add your articles
-4. Replace images in `images/` with your own avatars and logos
-5. Swap accent color in `css/styles.css` — change `--color-accent`
+| Path | What |
+|---|---|
+| `src/data/site.js` | Bio, projects (with GitHub / live links), experience, open source, archive |
+| `src/data/cases.js` | Case-study content for each project, as blocks |
+| `public/media/<project>/` | `loop.mp4` (card), `poster.jpg`, `full.mp4` (case page), stills |
+| `src/pages/` | Home, case study, archive, 404 |
+| `src/features/` | About notebook, typewriter contact form, Packet Run game (lazy loaded) |
+| `src/components/` | Nav, sky, cursor, dock robot, work cards, commit log |
+| `src/lib/` | Sound synthesis, Lenis and reveal helpers, theme switching |
+
+When you replace a file in `public/media`, bump `MEDIA_VERSION` in `src/data/site.js` so browsers fetch the new one.
+
+## Deploys
+
+- Push to `main`: `.github/workflows/deploy.yml` checks media, builds, and publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves.
+- Pull requests and other branches: `.github/workflows/ci.yml` checks media and builds, and posts the bundle size to the run summary.
+- `npm run check:media` fails if a page references a media file that isn't in `public/media`.
 
 ## License
 
-MIT
+MIT, see `License.md`.
