@@ -122,6 +122,11 @@ export const EXPERIENCE = [
 
 export const OPEN_SOURCE = [
   {
+    title: 'apksim: fixed Flutter apps staying blank on a warm launch from ~/Documents on a Mac',
+    outlet: 'PR #1294 · merged',
+    url: 'https://github.com/aglose/apksim/pull/1294',
+  },
+  {
     title: "immich: fixed a duplicate login page caused by Android's singleTask warm start",
     outlet: 'PR #29054 · merged',
     url: 'https://github.com/immich-app/immich/pull/29054',
