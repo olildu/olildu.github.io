@@ -127,6 +127,11 @@ export const OPEN_SOURCE = [
     url: 'https://github.com/aglose/apksim/pull/1294',
   },
   {
+    title: 'apksim: made cold launches from ~/Documents start apps in the same folder as warm ones',
+    outlet: 'PR #1423 · merged',
+    url: 'https://github.com/aglose/apksim/pull/1423',
+  },
+  {
     title: "immich: fixed a duplicate login page caused by Android's singleTask warm start",
     outlet: 'PR #29054 · merged',
     url: 'https://github.com/immich-app/immich/pull/29054',

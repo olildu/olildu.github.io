@@ -8,7 +8,7 @@ import { Arrow, Beam, Bus, Chat, Check, Envelope, Phone, Ring, Robot, Star, Term
 const posha = EXPERIENCE.find((e) => e.company === 'Posha');
 const smollan = EXPERIENCE.find((e) => e.company.startsWith('Smollan'));
 const immich = OPEN_SOURCE.find((o) => o.url.includes('immich'));
-const apksim = OPEN_SOURCE.find((o) => o.url.includes('apksim'));
+const apksim = OPEN_SOURCE.filter((o) => o.url.includes('apksim'));
 const proj = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
 const firstLink = (p) => (p.links.find((l) => l.kind === 'github') || p.links[0]).url;
 
@@ -268,13 +268,16 @@ function OpenSource() {
       </a>
       <ul className="ab-list ab-list--arrows">
         <li>
-          <Ext href={apksim.url}>apksim</Ext>{' '}
-          <span className="ab-pencil">PR #1294, merged: no more blank warm launches</span>
+          <b>apksim</b>
+          {apksim.map((o) => (
+            <span key={o.url}><Ext href={o.url}>#{o.url.split('/').pop()}</Ext>{' '}</span>
+          ))}
+          <span className="ab-pencil">merged: launch fixes on Mac</span>
         </li>
       </ul>
       <p className="ab-sub">and my own, in the open</p>
       <ul className="ab-list ab-list--arrows">
-        {OPEN_SOURCE.filter((o) => o !== immich && o !== apksim).map((o) => (
+        {OPEN_SOURCE.filter((o) => o !== immich && !apksim.includes(o)).map((o) => (
           <li key={o.url}>
             <Ext href={o.url}>{o.title.split(':')[0]}</Ext>{' '}
             <span className="ab-pencil">on {o.outlet}</span>
