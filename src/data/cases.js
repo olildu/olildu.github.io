@@ -161,14 +161,14 @@ export const CASES = {
   },
 
   'bmtc-live': {
-    eyebrow: 'Live transit · Web app · 2026',
+    eyebrow: 'Live transit · Web and iPhone app · 2026',
     title: 'BMTC Live',
     subtitle:
-      'Pick where you’re going in Bengaluru and see every way to get there by bus and metro, ranked by when you would actually arrive, with the real buses moving on the map.',
+      'Pick where you’re going in Bengaluru and see every way to get there by bus, metro or a short bike ride to the bus, ranked by when you would actually arrive, with the real buses moving on the map.',
     meta: [
-      { label: 'Role', value: 'Solo: reverse engineering, backend, frontend, hosting' },
-      { label: 'Timeline', value: 'Oct – Nov 2026' },
-      { label: 'Stack', value: 'Node.js · Socket.IO v2 · Leaflet + MapLibre · Docker' },
+      { label: 'Role', value: 'Solo: reverse engineering, trip planner, web, iPhone app, hosting' },
+      { label: 'Timeline', value: 'Oct – Dec 2026' },
+      { label: 'Stack', value: 'Node.js · Dart + Flutter · Socket.IO v2 · MapLibre · Docker' },
       { label: 'Status', value: 'Live, self-hosted' },
     ],
     tags: ['Live data', 'Reverse engineered', 'Self-hosted', 'Maps'],
@@ -179,17 +179,17 @@ export const CASES = {
         label: 'Overview',
         blocks: [
           { t: 'lead', text: 'I take the bus most days. The question I actually have is “what is the fastest way home right now”, and no app answered it with live data.' },
-          { t: 'p', text: 'BMTC Live plans a trip from where you are, builds every one-bus, bus + metro, metro-only and two-bus option, and ranks them by live arrival: the real bus you can still catch, and that same bus’s live ETA at your stop.' },
-          { t: 'media', src: m('bmtc', 'shot-2.jpg'), alt: 'Ranked trip options to Whitefield with bus, metro and walking legs on a dark map', caption: 'Ranked results to Whitefield. The best option is a bus to the Purple line, with live buses on the map.', fit: 'wide' },          { t: 'video', src: m('bmtc', 'full.mp4'), poster: m('bmtc', 'poster.jpg'), caption: 'The launch video. Every shot is a real recording of the live site with live bus data.', pausable: true },
+          { t: 'p', text: 'BMTC Live plans a trip from where you are, builds one-bus, bus + metro, metro-only and two-bus trips, and ranks them by live arrival: the real bus you can still catch, and that same bus’s live ETA at your stop.' },
+          { t: 'media', src: m('bmtc', 'shot-2.jpg'), alt: 'Ranked trips to Kempegowda International Airport next to the KIA-8 route on a dark map', caption: 'Trips to the airport, soonest first. A bike to the bus is one more option in the same list.', fit: 'wide' },          { t: 'video', src: m('bmtc', 'full.mp4'), poster: m('bmtc', 'poster.jpg'), caption: 'The launch video. Every screen is a real capture. The map and the airport trip use live buses; the lock screen trip is a scripted test run. The map is sped up, and some waiting is cut out.', pausable: true },
         ],
       },
       {
         id: 'problem',
         label: 'The problem',
         blocks: [
-          { t: 'p', text: 'The official BMTC app runs on Chalo’s backend. It has live positions, but the trip planner works from your exact point, which often returns only trips with transfers even when a direct bus stops a short walk away. And it shows schedules and live buses in different places.' },
+          { t: 'p', text: 'The official BMTC app runs on Chalo’s backend. It has live positions, but its trip planner works from your exact point, which often returns only trips with transfers even when a direct bus stops a short walk away. And it shows schedules and live buses in different places.' },
           { t: 'p', text: 'There is no public API. I pulled the APK from my phone, decompiled it with jadx, and wrote down every endpoint, header, parameter quirk and socket detail I found, including what failed.' },
-          { t: 'callout', title: 'Constraint', body: 'The API is unofficial and undocumented, so it can change or block me at any time. That shaped everything: every upstream call is cached, and each request has a budget of upstream calls.' },
+          { t: 'callout', title: 'Constraint', body: 'The API is unofficial and undocumented, so it can change or block me at any time. That shaped everything: every upstream call is cached, each request has a budget of upstream calls, and trips no longer depend on Chalo’s planner.' },
         ],
       },
       {
@@ -200,12 +200,12 @@ export const CASES = {
             t: 'steps',
             items: [
               { title: 'Pick a place', body: 'Search uses Photon (OpenStreetMap) biased to Bengaluru, or you tap the map. The start is your GPS position, a typed place, or a long press.' },
-              { title: 'Plan wider than the planner', body: '`/api/plan` calls Chalo’s trip planner from your exact point and from up to 8 nearby stops, and to 4 stops around the destination. That surfaces direct buses the exact-point plan misses. Bus + metro, metro-only and two-bus options are built in parallel.' },
-              { title: 'Go live in the browser', body: 'The page opens Chalo’s realtime socket directly and subscribes to the routes and stops each option needs.' },
-              { title: 'Rank by arrival', body: 'Each option gets a live arrival time. The best one becomes the hero card; the rest group below it.' },
+              { title: 'Plan with my own planner', body: '`/api/own` runs a RAPTOR search over the published BMTC timetable (about 10,000 stops) and the metro schedule. It finds direct buses a short walk away and trips with a change. Chalo’s planner is still there as a fallback, and as a choice in Settings.' },
+              { title: 'Go live in the browser', body: 'The server matches each planned bus to Chalo’s route IDs. Then the page opens Chalo’s realtime socket directly and subscribes to the routes and stops each option needs.' },
+              { title: 'Rank by arrival', body: 'Each option gets a live arrival time. The soonest comes first, with how long until you have to leave.' },
             ],
           },
-          { t: 'media', src: m('bmtc', 'shot-1.jpg'), alt: 'Destination search with place suggestions for Whitefield', caption: 'Destination search with Photon suggestions.', fit: 'wide' },
+          { t: 'media', src: m('bmtc', 'shot-1.jpg'), alt: 'Destination search with suggestions for Kempegowda International Airport', caption: 'Destination search with Photon suggestions.', fit: 'wide' },
         ],
       },
       {
@@ -222,7 +222,7 @@ export const CASES = {
         id: 'ranking',
         label: 'Ranking by live arrival',
         blocks: [
-          { t: 'p', text: 'For each bus leg, the app catches the first live bus whose ETA at your stop is at least your walking time to it. The ride lasts until that same bus’s live ETA at your drop-off stop, because `etas:<dropStop>:<route>` reports vehicles far down the route. If that is missing it falls back to the planner’s travel time, then to stop distance at 15 km/h.' },
+          { t: 'p', text: 'For each bus leg, the app catches the first live bus whose ETA at your stop is at least your walking time to it. The ride lasts until that same bus’s live ETA at your drop-off stop, because `etas:<dropStop>:<route>` reports vehicles far down the route. If that is missing it falls back to the planned travel time, then to an estimate from distance.' },
           {
             t: 'list',
             items: [
@@ -231,7 +231,7 @@ export const CASES = {
               'Sorting: fastest (metro wins ties within 3 minutes), least walking, or cheapest. After 6 seconds of live data, options with no catchable bus collapse.',
             ],
           },
-          { t: 'media', src: m('bmtc', 'shot-3.jpg'), alt: 'The best option expanded into walk, bus and metro steps with the live bus number and ETA', caption: 'The best option, expanded: the actual bus you will board, its ETA, the ride, then the metro leg.', fit: 'wide' },
+          { t: 'media', src: m('bmtc', 'shot-3.jpg'), alt: 'A trip opened into bike, bus and walking steps with times, fares and the live bus number', caption: 'A trip, opened: the bike to the stop with its estimated fare, the actual bus you will board, then the walk.', fit: 'wide' },
         ],
       },
       {
@@ -239,44 +239,52 @@ export const CASES = {
         label: 'Route groups',
         blocks: [
           { t: 'lead', text: 'The bug that mattered most was buses that existed but never showed up.' },
-          { t: 'p', text: 'Chalo keeps several route IDs for one route number: stale duplicates, depot runs and short-run variants. Live buses can sit on any of them, not only the ID the planner returned. When I compared against BMTC’s own site on 1 Nov 2026, using only the planner’s ID missed about half of a route’s live buses.' },
+          { t: 'p', text: 'Chalo keeps several route IDs for one route number: stale duplicates, depot runs and short-run variants. Live buses can sit on any of them, not only the ID its planner returns. When I compared against BMTC’s own site on 1 Nov 2026, using only that one ID missed about half of a route’s live buses.' },
           { t: 'p', text: 'Now `/api/group` asks for every route ID that runs between a ride’s boarding and drop-off stops, keeps the ones with the same route number, and the browser subscribes to all of them. A bus from any ID in the group can be caught, and options that turn into the same ride are deduplicated. Track route does the same over three stretches of the route.' },
           { t: 'callout', title: 'Why stop pairs work', body: 'Duplicate IDs share stop IDs, so asking “which routes run from this stop to that one” finds the variants without any guessing based on names.' },
-          { t: 'media', src: m('bmtc', 'shot-4.jpg'), alt: 'Route 500-D drawn on the map with 13 live buses labelled by fleet number', caption: 'Track route for 500-D: 13 live buses across its route IDs, each labelled by fleet number.', fit: 'wide' },
+          { t: 'media', src: m('bmtc', 'shot-4.jpg'), alt: 'Route 500-D drawn on the map with 29 live buses', caption: 'Route 500-D: 29 live buses across its route IDs, on the map and against the stop list.', fit: 'wide' },
         ],
       },
       {
         id: 'metro',
         label: 'Trains with no live feed',
         blocks: [
-          { t: 'p', text: 'There is no public live feed for Namma Metro. Chalo has the lines but no timings. So I build `metro.json` (about 57 KB) from a community GTFS feed with a small Python script, and the page simulates train positions from the schedule against the IST clock.' },
+          { t: 'p', text: 'There is no public live feed for Namma Metro. Chalo has the lines but no timings. So I build `metro.json` (about 72 KB) from a community GTFS feed with a small Python script, and the page simulates train positions from the schedule against the IST clock.' },
           { t: 'p', text: 'Each train is drawn as a MapLibre GL layer: a short, thick segment of the line itself. It stays locked to the track and scales with zoom, which markers would not. The app labels these times as scheduled, not live.' },
-          { t: 'h3', text: 'Late at night' },
-          { t: 'p', text: 'At night the planner has little for “now”. When the first pass finds fewer than 5 routes, a second pass plans for 9:00 the next morning and marks those routes as night routes. Routes with a bus actually coming are listed first, and the rest collapse behind a “show more”.' },
+        ],
+      },
+      {
+        id: 'own-planner',
+        label: 'My own trip planner',
+        blocks: [
+          { t: 'p', text: 'At first, trips came from Chalo’s planner, called from many nearby stops to surface what it missed. I replaced it with my own. It is written in Dart for the iPhone app, and the same code is compiled to JavaScript for the server, so both give the same trips.' },
+          { t: 'callout', title: 'Checking the two match', body: 'I ran 240 test trips through both versions. Every one had the same earliest arrival and the same number of trips. The only differences were in the order of exact ties.' },
+          { t: 'h3', text: 'A bike to the bus' },
+          { t: 'p', text: 'Sometimes the bus you need stops just too far to walk to. The planner can put a bike taxi or an auto at one end of a trip, with an estimated fare. It shows up as one more option next to the normal ones, and opens Rapido or Uber to book.' },
         ],
       },
       {
         id: 'shipping',
         label: 'Running it',
         blocks: [
-          { t: 'p', text: 'The frontend is one HTML file. The server is a Node server with no dependencies that serves the page and the API handlers.' },
+          { t: 'p', text: 'The website is plain ES modules with no build step. The Node server has no dependencies: it serves the pages and the API, and runs the planner in a worker thread.' },
           {
             t: 'list',
             items: [
-              '**Cache:** every Chalo call is cached in memory. Route details and searches for 6 hours, nearby stops for 24 hours, trip plans for 10 minutes with the start time rounded to the minute. Identical calls in flight share one request, errors are not cached, and the cache is capped at 50 MB.',
-              '**Budgets:** a plan makes at most about 48 upstream calls. Fewer calls means less chance of my server’s IP getting blocked.',
-              '**Deploy:** pushing a version tag builds a multi-arch Docker image in GitHub Actions and pushes it to GHCR. Watchtower on my server picks it up within about a minute, behind a Cloudflare Tunnel.',
+              '**Cache:** every Chalo call is cached in memory. Route details and searches for 6 hours, nearby stops for 24 hours, Chalo trip plans for 10 minutes with the start time rounded to the minute. Identical calls in flight share one request, errors are not cached, and the cache is capped at 50 MB.',
+              '**Budgets:** even a plan from Chalo’s planner makes at most about 48 upstream calls. Fewer calls means less chance of my server’s IP getting blocked.',
+              '**Deploy:** pushing a version tag builds a multi-arch Docker image in GitHub Actions and pushes it to GHCR. My ARM server runs that image behind a Cloudflare Tunnel.',
             ],
           },
-          { t: 'media', src: m('bmtc', 'shot-5.jpg'), alt: 'Mobile layout with the map on top and a bottom sheet of trip options', caption: 'On a phone: the map on top and a bottom sheet with the best way and the live options.', fit: 'phone' },
+          { t: 'media', src: m('bmtc', 'shot-5.jpg'), alt: 'iPhone lock screen with a live trip card for bus 500-D saying to get off at the next stop', caption: 'The iPhone app follows the whole trip on the lock screen, from when to leave to when to get off. Shown on a scripted test run.', fit: 'phone' },
         ],
       },
       {
         id: 'next',
         label: 'What I’d do next',
         blocks: [
-          { t: 'p', text: 'Trips with a transfer still show as separate legs, not one planned journey. A “every route that serves my destination, from anywhere” mode needs a stop-to-routes endpoint I have not found yet. Alerts only fire while the page is open, because there is no push backend.' },
-          { t: 'p', text: 'And if Chalo blocks the server’s IP, the plan is to try other headers first and then a second host.' },
+          { t: 'p', text: 'On the website, alerts only fire while the page is open, because there is no push backend. The iPhone app is not on the App Store yet.' },
+          { t: 'p', text: 'Live positions still come from Chalo. If it blocks my server, trips would still work from the timetable, but without live buses, so a second source for positions is what I would look for next.' },
         ],
       },
     ],

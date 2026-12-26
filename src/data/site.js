@@ -1,7 +1,7 @@
 // Everything about Ebin that the pages render. Edit copy here, not in components.
 
 /** Bump when any file in public/media is replaced, so browsers drop cached copies. */
-export const MEDIA_VERSION = '3';
+export const MEDIA_VERSION = '4';
 export const mediaUrl = (folder, file) => `/media/${folder}/${file}?v=${MEDIA_VERSION}`;
 
 export const PERSON = {
@@ -43,8 +43,8 @@ export const PROJECTS = [
   {
     slug: 'bmtc-live',
     name: 'BMTC Live',
-    kind: 'Live bus trip planner',
-    stack: 'Node.js · Socket.IO · Leaflet · Docker',
+    kind: 'Live bus trip planner, web and iPhone',
+    stack: 'Node.js · Flutter · Socket.IO · MapLibre · Docker',
     year: '2026',
     desc: 'Pick where you are going in Bengaluru and see every way to get there by bus and metro, ranked by live arrival, with real buses moving on the map.',
     accent: '#16a34a',
