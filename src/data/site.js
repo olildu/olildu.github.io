@@ -122,6 +122,11 @@ export const EXPERIENCE = [
 
 export const OPEN_SOURCE = [
   {
+    title: 'nodeterm: grouped recently closed sessions by project and made them searchable',
+    outlet: 'PR #1544 · merged',
+    url: 'https://github.com/eneskirca/nodeterm/pull/1544',
+  },
+  {
     title: 'apksim: fixed Flutter apps staying blank on a warm launch from ~/Documents on a Mac',
     outlet: 'PR #1294 · merged',
     url: 'https://github.com/aglose/apksim/pull/1294',
@@ -142,7 +147,7 @@ export const OPEN_SOURCE = [
     url: 'https://pub.dev/packages/api_atlas',
   },
   {
-    title: 'nodeterm: iOS Simulator node, Android emulator helper and record-and-replay UI tests',
+    title: 'nodeterm fork: iOS Simulator node, Android emulator helper and record-and-replay UI tests',
     outlet: 'GitHub',
     url: 'https://github.com/olildu/nodeterm',
   },

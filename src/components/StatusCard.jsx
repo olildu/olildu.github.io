@@ -60,6 +60,8 @@ export default function StatusCard() {
             <a href="https://github.com/aglose/apksim/pull/1294" target="_blank" rel="noopener noreferrer" data-cursor="apksim#1294 ↗" onMouseEnter={sfx.tick}>apksim{'\u00a0'}#1294</a>
             {', '}
             <a href="https://github.com/aglose/apksim/pull/1423" target="_blank" rel="noopener noreferrer" data-cursor="apksim#1423 ↗" onMouseEnter={sfx.tick}>#1423</a>
+            {', '}
+            <a href="https://github.com/eneskirca/nodeterm/pull/1544" target="_blank" rel="noopener noreferrer" data-cursor="nodeterm#1544 ↗" onMouseEnter={sfx.tick}>nodeterm{'\u00a0'}#1544</a>
           </dd>
         </div>
         <div>

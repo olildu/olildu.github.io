@@ -9,6 +9,7 @@ const posha = EXPERIENCE.find((e) => e.company === 'Posha');
 const smollan = EXPERIENCE.find((e) => e.company.startsWith('Smollan'));
 const immich = OPEN_SOURCE.find((o) => o.url.includes('immich'));
 const apksim = OPEN_SOURCE.filter((o) => o.url.includes('apksim'));
+const nodeterm = OPEN_SOURCE.find((o) => o.url.includes('eneskirca/nodeterm'));
 const proj = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
 const firstLink = (p) => (p.links.find((l) => l.kind === 'github') || p.links[0]).url;
 
@@ -100,7 +101,7 @@ function Hello() {
         <li><b>now</b> SWE intern at Posha</li>
         <li><b>before</b> Smollan India, for Google</li>
         <li><b>studying</b> B.Tech IT, class of 2027</li>
-        <li><b>open source</b> fixes in immich, apksim</li>
+        <li><b>open source</b> PRs in immich, apksim, nodeterm</li>
       </ul>
       <div className="ab-term" aria-label="whoami">
         <p><span className="ab-term__ps">$</span> whoami</p>
@@ -262,7 +263,7 @@ function OpenSource() {
           fixed a duplicate login page caused by Android's singleTask warm start
         </span>
         <span className="ab-ticket__foot">
-          <span>★ 104k+ stars</span>
+          <span>★ 125k+ stars</span>
           <span>admit one</span>
         </span>
       </a>
@@ -274,10 +275,15 @@ function OpenSource() {
           ))}
           <span className="ab-pencil">merged: launch fixes on Mac</span>
         </li>
+        <li>
+          <b>nodeterm</b>
+          <Ext href={nodeterm.url}>#{nodeterm.url.split('/').pop()}</Ext>{' '}
+          <span className="ab-pencil">merged: closed sessions by project</span>
+        </li>
       </ul>
       <p className="ab-sub">and my own, in the open</p>
       <ul className="ab-list ab-list--arrows">
-        {OPEN_SOURCE.filter((o) => o !== immich && !apksim.includes(o)).map((o) => (
+        {OPEN_SOURCE.filter((o) => o !== immich && o !== nodeterm && !apksim.includes(o)).map((o) => (
           <li key={o.url}>
             <Ext href={o.url}>{o.title.split(':')[0]}</Ext>{' '}
             <span className="ab-pencil">on {o.outlet}</span>
